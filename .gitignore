@@ -7,3 +7,6 @@ data/raw-data/
 data/processed-data/
 pjdata/
 .env
+
+/.quarto/
+**/*.quarto_ipynb
