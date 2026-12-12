@@ -1,0 +1,69 @@
+# Summary and Interpretation
+
+The data cleaning process transformed raw AWS EC2
+pricing records into a structured dataset containing
+4,397 observations, 40 variables, and 1,304 unique
+instance types across four U.S. regions.
+
+Hardware specifications were standardized into
+consistent numerical units, missing values were
+systematically examined, and potential outliers were
+investigated. Extreme observations were retained
+because they may represent legitimate high-performance
+computing configurations.
+
+Additional features were engineered to support
+hardware comparisons, cost-efficiency analysis,
+and subsequent machine learning tasks.
+
+## Final Data Quality
+
+- Total observations: 4,397
+- Total variables: 40
+- Numerical variables: 23
+- Unique instance types: 1,304
+- Geographic regions: 4
+- Duplicate SKUs: 0
+- Missing hourly prices: 0
+- Export validation: Passed
+
+## Limitations
+
+- Some network performance descriptions could not
+  be converted into numerical bandwidth values.
+
+- Missing GPU specifications were treated as zero
+  when both GPU count and GPU memory were unreported.
+  This assumption may not hold for every instance.
+
+- Remaining numerical missing values require
+  model-specific preprocessing.
+
+- Published hourly prices do not capture discounts,
+  additional service charges, or actual workload
+  performance.
+
+## Next Steps
+
+The cleaned dataset will be used for exploratory
+data analysis, dimensionality reduction, clustering,
+regression, classification, and cloud infrastructure
+cost optimization.
+
+Imputation, encoding, and scaling will be performed
+as appropriate for each analytical method. For
+supervised learning, preprocessing parameters will
+be estimated using training data to prevent data leakage.
+
+Price-derived features will be excluded from models
+that predict hourly prices or high-cost categories.
+
+## Cleaned Data Location
+
+The validated dataset is stored locally at:
+
+`data/processed-data/ec2_cleaned.csv`
+
+The processed dataset is excluded from GitHub.
+It can be reproduced using the original pricing
+snapshot and the data collection and cleaning notebooks.

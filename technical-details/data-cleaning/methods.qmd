@@ -1,0 +1,51 @@
+# Methodology
+
+## Tools and Libraries
+
+The data cleaning process was implemented in Python
+using the following libraries:
+
+- Pandas: Data manipulation, transformation, and validation.
+- NumPy: Numerical operations and missing value handling.
+- JSON: Processing raw AWS pricing datasets.
+- Regular Expressions: Extracting numerical values
+  from hardware descriptions.
+- Matplotlib and Seaborn: Visualizing data quality,
+  missing values, and potential outliers.
+- Pathlib: Managing file paths and directories.
+- Garbage Collection: Managing memory consumption
+  when processing large JSON files.
+
+## Data Cleaning Workflow
+
+The cleaning process consists of the following stages:
+
+1. Raw data inspection and product filtering.
+2. Hardware attribute and hourly price extraction.
+3. Regional dataset integration.
+4. Initial data quality assessment.
+5. Data type correction and unit standardization.
+6. Missing value treatment.
+7. Duplicate detection.
+8. Outlier investigation.
+9. Feature engineering.
+10. Before-and-after data quality comparison.
+11. Cleaned dataset export and validation.
+
+## Data Preservation and Reproducibility
+
+The original raw JSON files are preserved throughout
+the cleaning process.
+
+Consistent filtering and transformation procedures
+are applied across all four regions to ensure
+comparability and reproducibility.
+
+Original hardware descriptions are retained where
+appropriate alongside their transformed numerical
+variables to support transparency and validation.
+
+Model-specific imputation, encoding, and scaling
+are deferred to subsequent analytical stages to
+prevent data leakage and accommodate different
+modeling requirements.

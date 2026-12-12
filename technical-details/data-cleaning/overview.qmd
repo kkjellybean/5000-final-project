@@ -1,0 +1,42 @@
+# Overview
+
+## Goals
+
+The goal of this section is to transform the raw AWS EC2
+pricing datasets into a consistent, structured, and
+validated dataset suitable for statistical analysis,
+machine learning, and cost optimization.
+
+## Motivation
+
+The raw AWS EC2 pricing datasets contain various product
+configurations, inconsistent measurement units, missing
+hardware specifications, and descriptive attributes.
+
+Systematic data cleaning is necessary to ensure reliable
+comparisons across instance types and geographic regions
+while preserving meaningful differences in hardware
+characteristics and pricing.
+
+## Objectives
+
+- Filter EC2 instances using consistent selection criteria
+  across all four regions.
+
+- Extract relevant hardware specifications and hourly
+  on-demand prices.
+
+- Standardize data types, measurement units, and
+  inconsistent formats.
+
+- Identify and address missing values.
+
+- Investigate duplicate records and potential outliers.
+
+- Engineer features for hardware comparison and
+  cost-efficiency analysis.
+
+- Compare data quality before and after cleaning.
+
+- Export and validate the cleaned dataset for
+  subsequent analytical tasks.
