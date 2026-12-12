@@ -1,0 +1,59 @@
+# Methodology
+
+## Tools and Libraries
+
+The exploratory data analysis will be conducted
+in Python using the following libraries:
+
+- Pandas: Data manipulation, descriptive statistics,
+  aggregation, and cross-tabulation.
+- NumPy: Numerical operations and data transformations.
+- Matplotlib: Statistical visualization.
+- Seaborn: Distribution plots, relationship plots,
+  and correlation heatmaps.
+- SciPy: Exploratory statistical tests.
+- Scikit-learn: Feature normalization and scaling.
+- Pathlib: File and directory management.
+
+## Analytical Approach
+
+The exploratory analysis consists of the following
+stages:
+
+1. Dataset loading and validation.
+2. Descriptive statistics and dataset overview.
+3. Numerical univariate analysis.
+4. Categorical univariate analysis.
+5. Distribution assessment and log transformation.
+6. Bivariate analysis of hardware and pricing.
+7. Matched regional price comparisons.
+8. Pearson and Spearman correlation analysis.
+9. Multivariate analysis and cross-tabulation.
+10. Normalization and feature scaling.
+11. Exploratory statistical testing.
+12. Cost efficiency analysis.
+13. Summary and implications for machine learning.
+
+## Analytical Considerations
+
+AWS EC2 instance types may appear in multiple
+geographic regions. Regional price comparisons
+will therefore use matched instance types where
+appropriate to reduce differences caused by
+regional instance availability.
+
+Highly skewed numerical variables will be examined
+using both original and transformed scales.
+
+Scaling demonstrations in this section are intended
+for exploratory purposes. For supervised learning,
+preprocessing parameters will be estimated using
+training data only to prevent data leakage.
+
+Price-derived features will be used for descriptive
+analysis and cost optimization but excluded from
+models that predict hourly prices or high-cost
+categories.
+
+Statistical findings will be interpreted as
+exploratory associations rather than causal effects.

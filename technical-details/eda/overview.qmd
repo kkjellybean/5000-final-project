@@ -1,0 +1,38 @@
+# Overview
+
+## Goals
+
+The goal of this exploratory data analysis is to
+identify patterns, relationships, and regional
+differences in AWS EC2 pricing using the cleaned
+dataset of 4,397 observations and 40 variables.
+
+## Motivation
+
+AWS EC2 pricing varies across hardware configurations,
+instance categories, and geographic regions.
+
+Understanding these differences is essential for
+identifying potential pricing drivers, evaluating
+cost efficiency, and developing reliable machine
+learning models for cloud infrastructure optimization.
+
+## Objectives
+
+- Examine the distributions of numerical and
+  categorical variables.
+- Identify skewness, extreme values, and potential
+  data quality issues.
+- Investigate relationships between hardware
+  specifications and hourly prices.
+- Compare pricing across instance categories
+  and geographic regions.
+- Evaluate regional price differences using
+  matched instance types.
+- Examine correlations and interactions among
+  relevant features.
+- Evaluate data transformations and scaling methods.
+- Conduct exploratory statistical tests.
+- Identify cost-efficient instance configurations.
+- Establish a foundation for subsequent
+  unsupervised and supervised learning tasks.
