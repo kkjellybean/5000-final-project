@@ -1,0 +1,96 @@
+## Conclusion
+
+The supervised learning analysis demonstrates
+that AWS EC2 hardware specifications provide
+substantial predictive information about
+infrastructure pricing and workload specialization.
+
+### Key Findings
+
+| Research Question | Selected Model | Held-Out Test Performance |
+|---|---|---|
+| RQ4: Price Prediction | Random Forest | R² = 0.9385 |
+| RQ5: High-Cost Identification | Logistic Regression | F1 = 0.9214 |
+| RQ6: Workload Classification | Decision Tree | Macro F1 = 0.9600 |
+
+**Hourly Price Prediction (RQ4)**
+
+The Random Forest model explains approximately
+93.85% of the variation in hourly prices
+in the held-out test dataset.
+
+Memory capacity, network bandwidth, and
+vCPU capacity are the most important
+predictors of hourly pricing.
+
+However, prediction errors remain relatively
+large for some expensive and specialized
+instances.
+
+**High-Cost Instance Identification (RQ5)**
+
+Logistic Regression achieves strong
+classification performance using a reduced
+set of 20 predictors.
+
+The results demonstrate that infrastructure
+specifications can support the identification
+of relatively expensive EC2 configurations.
+
+**Workload Category Classification (RQ6)**
+
+The Decision Tree model successfully
+distinguishes most AWS instance categories
+using hardware specifications alone.
+
+Memory per vCPU, EBS throughput, and
+local storage capacity are particularly
+important for identifying workload categories.
+
+The observed overlap between memory-optimized
+and storage-optimized instances highlights
+the limitations of relying exclusively
+on predefined workload labels.
+
+### Business Implications
+
+The findings provide several practical
+insights for cloud infrastructure planning:
+
+- Resource capacity is an important
+  consideration when estimating cloud costs.
+- High-cost configurations can be identified
+  for additional budget evaluation.
+- Hardware specifications can complement
+  predefined AWS workload categories.
+- Feature reduction can simplify certain
+  classification models with minimal
+  changes in predictive performance.
+
+### Limitations
+
+The analysis is limited to a single pricing
+snapshot covering Linux On-Demand instances
+across four U.S. regions.
+
+The models do not account for actual workload
+performance, resource utilization, future
+pricing changes, or alternative purchasing
+options.
+
+Therefore, the findings should support
+preliminary infrastructure decisions rather
+than replace detailed operational evaluation.
+
+### Transition to Cost Optimization
+
+The preceding analyses establish how
+infrastructure characteristics relate to
+pricing, resource capacity, and workload
+specialization.
+
+The next section extends these findings
+by investigating how organizations can
+minimize EC2 infrastructure costs while
+satisfying explicit computational
+requirements.

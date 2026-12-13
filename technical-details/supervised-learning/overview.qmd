@@ -1,0 +1,56 @@
+## Overview
+
+Cloud infrastructure selection requires an
+understanding of both resource costs and
+workload-specific hardware configurations.
+
+This section applies supervised machine
+learning to investigate how AWS EC2
+infrastructure characteristics relate to
+hourly pricing, high-cost configurations,
+and workload specialization.
+
+The analysis uses a cleaned dataset containing
+4,397 instance-region observations representing
+1,304 unique EC2 instance types across four
+U.S. AWS regions.
+
+### Research Questions
+
+**RQ4. Hourly Price Prediction**
+
+How accurately can machine learning models
+predict EC2 prices for previously unseen
+instance types, and which features contribute
+most to pricing differences?
+
+**RQ5. High-Cost Instance Identification**
+
+How reliably can machine learning identify
+high-cost EC2 instances, and which infrastructure
+characteristics distinguish them from other
+instances?
+
+**RQ6. Workload Category Classification**
+
+To what extent can hardware specifications
+explain AWS workload categories, and where
+do these categories overlap?
+
+### Analytical Objectives
+
+- Develop and compare multiple supervised
+  learning algorithms.
+- Evaluate full and reduced feature sets.
+- Prevent instance-level data leakage.
+- Optimize model hyperparameters using
+  cross-validation.
+- Assess predictive performance on held-out
+  test datasets.
+- Identify important infrastructure predictors.
+- Examine prediction errors and model limitations.
+
+Together, these analyses provide a foundation
+for data-driven infrastructure planning,
+cost estimation, and workload-oriented
+resource selection.

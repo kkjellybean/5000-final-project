@@ -1,0 +1,222 @@
+## Methodology
+
+### Data Preparation and Target Definition
+
+Three supervised learning tasks are developed
+using the cleaned EC2 infrastructure dataset.
+
+| Task | Target Variable | Unit of Analysis |
+|---|---|---|
+| Regression | Hourly price (USD) | Instance-region |
+| Binary Classification | High-cost status | Instance-region |
+| Multiclass Classification | AWS instance category | Unique instance type |
+
+For binary classification, high-cost instances
+are defined using the 75th percentile of
+hourly prices in the training dataset
+($4.1896 per hour).
+
+For multiclass classification, duplicate
+instance types across regions are removed
+to avoid repeated hardware configurations.
+
+### Training and Testing Strategy
+
+Approximately 80% of the observations are
+allocated to training and 20% to testing.
+
+| Task | Training | Testing |
+|---|---:|---:|
+| Regression | 3,508 | 889 |
+| Binary Classification | 3,508 | 889 |
+| Multiclass Classification | 1,043 | 261 |
+
+Group-based splitting is applied to regression
+and binary classification using instance type
+as the grouping variable.
+
+This prevents identical instance types from
+appearing in both training and testing sets.
+
+Multiclass classification uses stratified
+splitting to preserve the distribution of
+the six AWS instance categories.
+
+### Feature Selection
+
+Candidate predictors include hardware
+specifications, processor characteristics,
+resource allocation ratios, and indicators
+of missing hardware information.
+
+Region and instance category are additionally
+included in the pricing-related tasks.
+
+Identifiers, target-derived variables, and
+potential sources of target leakage are excluded.
+
+Feature selection is informed by:
+
+- Missing-value and variability analysis
+- Pearson and Spearman correlation analysis
+- Mutual information
+- Feature redundancy
+- Domain knowledge
+
+Both full and reduced feature configurations
+are evaluated.
+
+| Task | Full Features | Reduced Features |
+|---|---:|---:|
+| Regression | 24 | 20 |
+| Binary Classification | 24 | 20 |
+| Multiclass Classification | 22 | 18 |
+
+### Preprocessing
+
+Scikit-learn pipelines are used to integrate
+preprocessing and model estimation.
+
+The preprocessing procedures include:
+
+- Median imputation for missing numerical values
+- Logarithmic transformation of selected
+  right-skewed numerical predictors
+- Standardization for scale-sensitive models
+- One-hot encoding of categorical predictors
+- Preservation of binary indicator variables
+
+Preprocessing parameters are estimated within
+the model training pipelines to prevent
+information leakage from validation and
+testing observations.
+
+### Supervised Learning Algorithms
+
+#### Regression
+
+Three regression algorithms are evaluated:
+
+- **Linear Regression:** provides an interpretable
+  linear modeling benchmark.
+- **Ridge Regression:** applies L2 regularization
+  to reduce sensitivity to correlated predictors.
+- **Random Forest Regression:** captures nonlinear
+  relationships and interactions among
+  infrastructure characteristics.
+
+Mean and median prediction baselines are
+included for comparison.
+
+Raw and logarithmically transformed price
+targets are also evaluated.
+
+#### Binary Classification
+
+Three classification algorithms are evaluated:
+
+- **Logistic Regression:** estimates the
+  probability of high-cost instance membership.
+- **Decision Tree:** captures nonlinear
+  classification rules and feature interactions.
+- **Random Forest:** combines multiple decision
+  trees to improve predictive robustness.
+
+Majority-class and stratified random baselines
+provide reference performance.
+
+#### Multiclass Classification
+
+Three algorithms are evaluated:
+
+- **K-Nearest Neighbors:** classifies instances
+  according to similarity in feature space.
+- **Decision Tree:** identifies hierarchical
+  rules distinguishing workload categories.
+- **Random Forest:** combines multiple trees
+  to capture complex classification patterns.
+
+Majority-class and stratified random baselines
+are included for comparison.
+
+### Cross-Validation and Hyperparameter Tuning
+
+Five-fold cross-validation is used for
+model comparison and hyperparameter selection.
+
+| Task | Cross-Validation Strategy |
+|---|---|
+| Regression | GroupKFold |
+| Binary Classification | StratifiedGroupKFold |
+| Multiclass Classification | StratifiedKFold |
+
+Grid search is used to evaluate relevant
+hyperparameter combinations, including:
+
+- Regularization strength
+- Number of nearest neighbors
+- Distance metrics and weighting methods
+- Maximum tree depth
+- Minimum samples per split and leaf
+- Number of trees
+- Number of features considered at each split
+
+A fixed random seed of 42 is used where
+applicable to improve reproducibility.
+
+Final models are selected according to their
+primary cross-validation metric rather than
+held-out test performance.
+
+### Model Evaluation
+
+| Task | Primary Selection Metric | Additional Evaluation Metrics |
+|---|---|---|
+| Regression | RMSE | MAE, R² |
+| Binary Classification | F1-score | Accuracy, Precision, Recall, ROC-AUC |
+| Multiclass Classification | Macro F1 | Accuracy, Macro Precision, Macro Recall, Micro F1, Weighted F1 |
+
+Regression diagnostics include actual-versus-
+predicted plots, residual analysis, and
+prediction errors across price ranges.
+
+Classification diagnostics include confusion
+matrices, class-specific performance, and
+misclassification analysis.
+
+ROC curves are additionally examined for
+binary classification.
+
+### Feature Importance and Model Interpretation
+
+Permutation feature importance is used to
+evaluate the predictive contribution of
+individual input variables.
+
+Each feature is randomly permuted ten times,
+and the resulting decrease in model performance
+is measured using the task-specific
+evaluation metric.
+
+Cross-task comparisons focus on feature
+rankings rather than raw importance scores
+because the evaluation metrics differ.
+
+Feature importance is interpreted as
+model-specific predictive relevance,
+not evidence of causality.
+
+### Software and Reproducibility
+
+The analysis is implemented in Python using:
+
+- NumPy
+- pandas
+- Matplotlib
+- Seaborn
+- scikit-learn
+
+All major analytical decisions, model
+configurations, evaluation results, and
+diagnostic procedures are documented in
+the accompanying notebook.
