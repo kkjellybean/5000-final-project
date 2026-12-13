@@ -10,3 +10,6 @@ pjdata/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Quarto generated notebook assets
+**/main_files/
