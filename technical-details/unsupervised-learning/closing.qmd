@@ -1,0 +1,56 @@
+## Closing Remarks
+
+This analysis explored how AWS EC2
+instances can be grouped according
+to their hardware characteristics
+rather than their existing product
+categories or prices.
+
+Three major infrastructure groups
+were identified:
+
+- **Standard-Capacity Infrastructure:**
+  A starting point for general applications
+  and smaller workloads.
+
+- **High-Capacity Infrastructure:**
+  Potentially attractive for workloads
+  requiring substantial memory and
+  computational resources.
+
+- **Accelerator-Intensive Infrastructure:**
+  Specialized configurations for AI,
+  machine learning, and other
+  accelerator-dependent workloads.
+
+One important finding is that more
+expensive infrastructure is not
+necessarily more expensive per unit
+of computing resource.
+
+Standard-capacity instances offer
+the lowest median cost per vCPU,
+while high-capacity instances offer
+the lowest median cost per GiB
+of memory.
+
+The analysis also identified uncommon
+hardware configurations that may
+require more specialized evaluation.
+
+These findings can help organizations
+narrow their infrastructure options
+before comparing individual instance
+types and regional prices.
+
+However, hardware specifications
+and published prices alone cannot
+determine actual workload performance
+or total execution costs.
+
+The next stage of this project
+builds on these findings through
+predictive modeling and workload-based
+cost optimization, with the goal
+of supporting more informed cloud
+infrastructure decisions.
