@@ -1,0 +1,126 @@
+# 13. Summary and Modeling Implications
+
+## Key Findings
+
+The exploratory data analysis identified several
+important patterns in AWS EC2 pricing across
+4,397 observations, 1,304 unique instance types,
+and four U.S. regions.
+
+### Hardware Characteristics and Pricing
+
+- Hourly prices and several hardware features
+  exhibit highly right-skewed distributions.
+
+- Memory capacity and vCPU count demonstrate
+  strong positive associations with hourly prices.
+
+- Network bandwidth and EBS throughput exhibit
+  stronger rank-based than linear correlations
+  with hourly prices.
+
+- Hardware characteristics differ substantially
+  across instance categories.
+
+### Regional Pricing Differences
+
+- Unmatched regional price comparisons are
+  influenced by differences in instance composition.
+
+- Among the 651 matched instance types,
+  Northern California consistently exhibits
+  higher hourly prices than the other regions.
+
+- The Friedman test identifies statistically
+  significant regional pricing differences
+  (p < 0.001).
+
+- Kendall's W of 0.9839 indicates highly
+  consistent regional price rankings.
+
+- Northern Virginia and Oregon have identical
+  matched prices, while Ohio exhibits only
+  minor pricing differences.
+
+### Cost Optimization Opportunities
+
+- Selecting the lowest-priced region provides
+  average potential savings of approximately
+  15.05% relative to the highest-priced region
+  across matched instance types.
+
+- Compute Optimized instances offer the lowest
+  median hourly price per vCPU ($0.0496).
+
+- Memory Optimized instances offer the lowest
+  median hourly price per GiB ($0.0090).
+
+- Cost optimization should consider both
+  workload-specific hardware requirements
+  and regional pricing differences.
+
+## Implications for Machine Learning
+
+The exploratory findings inform the preprocessing
+and modeling strategies used in subsequent
+sections.
+
+| EDA Finding | Modeling Implication |
+|---|---|
+| Highly skewed numerical features | Consider logarithmic transformations. |
+| Different feature scales | Apply standardization where appropriate. |
+| Remaining missing hardware values | Apply suitable imputation methods. |
+| Strong feature correlations | Evaluate redundancy through PCA and feature selection. |
+| Unequal category frequencies | Consider class imbalance during classification. |
+| Regional pricing differences | Include regional information in price prediction models. |
+| Repeated instance types across regions | Use grouped data splitting to reduce data leakage. |
+| Price-derived efficiency metrics | Exclude these features from price prediction and high-cost classification. |
+
+Preprocessing parameters for supervised learning
+will be estimated using training data only.
+
+For hardware-based clustering, price variables
+and category labels will be excluded to avoid
+influencing the discovery of natural hardware
+groups.
+
+## Limitations
+
+Several limitations should be considered when
+interpreting the exploratory findings.
+
+- The dataset represents a single snapshot of
+  AWS On-Demand pricing.
+
+- Only four U.S. AWS regions are examined.
+
+- Hardware specifications do not directly
+  measure actual computational performance.
+
+- Regional instance availability differs,
+  limiting the scope of matched comparisons.
+
+- Instance types within the same family may
+  share similar pricing structures, limiting
+  statistical independence.
+
+- Missing hardware specifications and numerical
+  conversions may introduce measurement uncertainty.
+
+- Advertised hourly prices exclude discounts,
+  data transfer charges, and other operational costs.
+
+- Observed associations do not establish
+  causal relationships.
+
+## Next Steps
+
+The subsequent analysis will apply dimensionality
+reduction, clustering, feature selection,
+regression, and classification techniques
+to further investigate EC2 hardware and pricing
+patterns.
+
+These results will ultimately support a
+requirement-based cloud cost optimization
+framework.
