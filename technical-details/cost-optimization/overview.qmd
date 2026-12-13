@@ -1,0 +1,40 @@
+## Overview
+
+Cloud infrastructure selection involves balancing
+computational requirements, resource availability,
+and operational costs.
+
+Although AWS provides a wide range of EC2 instance
+types, identifying the most cost-efficient configuration
+can be challenging due to differences in hardware
+specifications, regional availability, and pricing.
+
+This section extends the preceding exploratory data
+analysis and machine learning analyses by developing
+a constraint-based optimization framework for
+practical cloud infrastructure selection.
+
+The analysis evaluates 4,397 instance-region
+combinations representing 1,304 unique EC2 instance
+types across four U.S. regions.
+
+### Research Question
+
+**RQ7: How can organizations minimize EC2
+infrastructure costs while satisfying their
+computational requirements?**
+
+### Objectives
+
+- Develop a constraint-based infrastructure
+  optimization framework.
+- Identify minimum-cost feasible EC2 configurations.
+- Evaluate six illustrative workload scenarios.
+- Quantify potential compute cost reductions.
+- Compare regional deployment opportunities.
+- Develop an interactive recommendation tool
+  for customized workload requirements.
+
+The objective is to translate infrastructure pricing
+and hardware insights into practical, data-driven
+cloud resource selection decisions.

@@ -1,0 +1,173 @@
+## Methodology
+
+### Dataset
+
+The optimization framework uses the cleaned AWS EC2
+dataset containing 4,397 instance-region combinations
+and 1,304 unique instance types across four U.S. regions.
+
+Observed Linux On-Demand hourly prices are used as
+the optimization objective rather than predicted prices
+from the supervised learning models.
+
+### Optimization Variables
+
+| Variable | Role |
+|---|---|
+| Instance type | Infrastructure identifier |
+| Region | Deployment constraint |
+| Instance category | Infrastructure interpretation |
+| vCPU capacity | Minimum computational requirement |
+| Memory capacity | Minimum memory requirement |
+| Network bandwidth | Optional network constraint |
+| EBS throughput | Optional storage performance constraint |
+| Accelerator count | Optional acceleration constraint |
+| Accelerator memory | Optional accelerator memory constraint |
+| Local storage | Optional storage capacity constraint |
+| Hourly price | Cost minimization objective |
+
+### Constraint-Based Optimization
+
+The framework identifies the lowest-cost instance-region
+combination that satisfies all specified resource
+requirements.
+
+The optimization objective is:
+
+$$
+\min_{i \in \mathcal{F}} C_i = p_i H
+$$
+
+where:
+
+- $\mathcal{F}$ represents the feasible candidate set.
+- $p_i$ represents the hourly price of configuration $i$.
+- $H$ represents monthly operating hours.
+- $C_i$ represents estimated monthly compute cost.
+
+The feasible candidate set is constructed by applying
+minimum hardware requirements and optional regional
+constraints.
+
+All feasible configurations are ranked by hourly price.
+Because the dataset is finite, direct enumeration
+identifies the minimum-cost feasible configuration
+without requiring an iterative optimization algorithm.
+
+### Workload Scenario Design
+
+Six illustrative workload scenarios are evaluated:
+
+| Workload | Minimum vCPUs | Minimum Memory (GiB) | Additional Requirements |
+|---|---:|---:|---|
+| Web Application Server | 4 | 16 | None |
+| Compute-Intensive Processing | 32 | 64 | Network: 10 Gbps |
+| Memory-Intensive Analytics | 32 | 256 | Network: 10 Gbps |
+| Storage-Intensive Processing | 16 | 64 | Local storage: 2,000 GB; EBS: 5,000 Mbps |
+| AI and Accelerated Computing | 16 | 64 | Accelerator count: 1; accelerator memory: 16 GiB |
+| High-Performance Computing | 64 | 256 | Network: 100 Gbps |
+
+All predefined scenarios assume 730 monthly
+operating hours.
+
+The requirements are illustrative analytical thresholds
+rather than production workload benchmarks.
+
+### Cost Estimation
+
+Monthly and annual compute costs are calculated as:
+
+$$
+C_{\text{monthly}} = p_i \times H
+$$
+
+$$
+C_{\text{annual}} = 12 \times C_{\text{monthly}}
+$$
+
+Potential cost reductions are evaluated relative to
+the median price of feasible configurations:
+
+$$
+\text{Savings Percentage}
+=
+\frac{p_{\text{median}}-p_{\text{optimal}}}
+{p_{\text{median}}}
+\times 100
+$$
+
+The median feasible price represents a hypothetical
+reference rather than actual organizational spending.
+
+### Regional Optimization
+
+Each workload scenario is evaluated across all four
+regions independently.
+
+Regional minimum feasible costs are compared with
+the overall minimum feasible cost to quantify
+regional cost premiums.
+
+This approach accounts for differences in both
+regional pricing and instance availability.
+
+### Resource Requirement Sensitivity Analysis
+
+To evaluate the robustness of the optimization results,
+minimum vCPU and memory requirements were adjusted using
+scaling factors of 0.5, 1.0, 1.5, and 2.0.
+
+All remaining hardware constraints, regional conditions,
+and monthly operating hours were held constant.
+
+The existing optimization function was applied to 24
+configurations across six workload scenarios.
+
+The analysis compared optimal instance selections,
+minimum monthly compute costs, percentage cost changes,
+and feasible candidate counts.
+
+### Interactive Recommendation Tool
+
+A browser-based recommendation tool is implemented
+using HTML, JavaScript, and JSON.
+
+The application allows users to specify hardware
+requirements, deployment region, and monthly
+operating hours.
+
+The optimization calculations are performed directly
+within the browser using the embedded pricing dataset.
+
+The application returns feasible infrastructure
+options, minimum-cost recommendations, estimated
+compute costs, and potential cost reductions.
+
+### Validation
+
+The Python optimization framework is validated
+through constraint satisfaction checks, price
+ordering checks, independent filtering comparisons,
+and edge case testing.
+
+The browser-based implementation is manually
+evaluated against the Python optimization results
+for six test configurations.
+
+The sensitivity analysis was evaluated through nine
+validation checks, including baseline consistency,
+scenario completeness, and monotonic relationships
+between resource requirements, feasible candidate
+counts, and minimum compute costs.
+
+All nine validation checks passed.
+
+### Software and Libraries
+
+- **Python:** Data processing and optimization.
+- **Pandas:** Dataset manipulation and candidate filtering.
+- **NumPy:** Numerical calculations and validation.
+- **Matplotlib and Seaborn:** Cost and regional visualizations.
+- **JSON:** Browser-compatible data serialization.
+- **HTML and JavaScript:** Interactive application development.
+- **Quarto:** Technical documentation and website integration.

@@ -1,0 +1,73 @@
+## Conclusion
+
+The cost optimization analysis demonstrates how
+organizations can use infrastructure specifications,
+regional availability, and pricing information to
+identify cost-efficient cloud deployment options.
+
+### Key Findings
+
+| Workload | Recommended Instance | Estimated Monthly Cost | Potential Cost Reduction |
+|---|---|---:|---:|
+| Web Application Server | t4g.xlarge | $98.11 | 94.44% |
+| Compute-Intensive Processing | c6g.8xlarge | $794.24 | 75.53% |
+| Memory-Intensive Analytics | r6g.8xlarge | $1,177.34 | 75.08% |
+| Storage-Intensive Processing | i4g.4xlarge | $901.93 | 79.78% |
+| AI and Accelerated Computing | g6.4xlarge | $965.94 | 82.54% |
+| High-Performance Computing | hpc6a.48xlarge | $2,102.40 | 79.57% |
+
+Estimated monthly costs assume 730 operating hours.
+Potential cost reductions are measured relative to
+the median feasible price for each workload.
+
+Ohio provided a minimum-cost configuration for all
+six scenarios, while Northern California had higher
+minimum feasible costs in every scenario.
+
+AI and accelerated computing had the smallest
+feasible candidate pool, highlighting the importance
+of specialized hardware requirements.
+
+### Business Implications
+
+The findings highlight three practical opportunities
+for cloud cost management:
+
+- **Resource right-sizing:** Avoid unnecessary
+  infrastructure capacity by identifying actual
+  computational requirements.
+- **Regional cost comparison:** Evaluate deployment
+  alternatives across geographically feasible regions.
+- **Scenario-based budgeting:** Estimate compute
+  expenses under different workload requirements
+  and operating durations.
+
+The interactive recommendation tool extends these
+findings into a practical decision-support application.
+
+### Limitations
+
+The analysis is based on a single pricing snapshot,
+four U.S. regions, and illustrative workload
+requirements.
+
+Actual deployment decisions must also consider
+application performance, processor architecture,
+accelerator compatibility, regional latency,
+and additional operational expenses.
+
+Estimated cost reductions represent hypothetical
+opportunities rather than verified organizational
+savings.
+
+### Overall Contribution
+
+This analysis connects the preceding exploratory
+and machine learning findings with practical
+infrastructure selection.
+
+By combining pricing analysis, hardware
+characteristics, predictive modeling, and
+constraint-based optimization, the project
+demonstrates how data science can support
+more informed cloud infrastructure decisions.
