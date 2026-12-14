@@ -1,74 +1,303 @@
-# Final Report
+---
+title: "Final Report"
+subtitle: "Cloud Computing Cost Optimization: A Data-Driven Analysis of AWS EC2 Infrastructure"
+author: "Kyunghye Kang"
+toc: true
+toc-depth: 3
+number-sections: true
+bibliography: ../assets/references.bib
+csl: https://www.zotero.org/styles/nature
+link-citations: true
+format:
+  html:
+    embed-resources: true
+---
 
-**Audio instructions:** 
+## Executive Summary
 
-If you want, you can listen to the instructions:
+### Business Problem and Objective
 
-<audio controls><source src="../audio/report-page.mp3" type="audio/mpeg"></audio>
+Cloud computing enables businesses to access IT resources flexibly. However, the wide range of hardware configurations and regional pricing differences makes selecting cost-effective infrastructure challenging. This project aims to analyze the pricing structure of AWS EC2 and explore strategies for selecting cost-effective cloud infrastructure that meets business computing requirements.
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+### Data and Approach
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+This project analyzed 1,304 instance types and 4,397 instance-region combinations across four AWS regions in the United States: Northern Virginia, Ohio, Northern California, and Oregon. These regions were selected to minimize the influence of cross-country economic and regulatory differences and to focus on regional pricing variations and cost-saving opportunities within the U.S. market.
+
+Exploratory data analysis and machine learning were used to identify key factors associated with pricing, identify infrastructure patterns, and predict costs. Additionally, cost optimization was performed to identify cost-effective infrastructure configurations that meet various workload-specific hardware requirements.
+
+### Key Findings
+
+The analysis revealed significant regional pricing differences, with identical instances in Northern California having a median price premium of 17% compared to Northern Virginia.
+
+The price prediction model explained 93.85% of the variation in instance prices on the test dataset, while infrastructure segmentation identified three distinct groups based on hardware characteristics.
+
+Furthermore, across six illustrative workload scenarios, the cost optimization analysis demonstrated potential cost savings of approximately 75–94% compared to the median cost of eligible configurations meeting the same minimum hardware requirements.
+
+These findings highlight the importance of data-driven infrastructure selection in reducing cloud computing costs.
+
+### Business Value
+
+These findings can support businesses in cloud infrastructure selection, budget planning, and cost management. The interactive recommendation tool developed in this project allows users to specify their hardware requirements and compare cost-effective infrastructure options. However, additional validation of actual workload performance and compatibility is necessary before making final infrastructure decisions.
+
+## Introduction and Objective
+
+### Background
+
+Cloud computing enables businesses to reduce upfront investments in physical IT infrastructure and flexibly scale computing resources based on business needs [@armbrust2010cloud]. As workloads such as data analytics, machine learning, and artificial intelligence continue to expand, selecting appropriate computing infrastructure has become increasingly important.
+
+### Business Problem
+
+AWS EC2 offers a wide range of hardware configurations, including CPU, memory, storage, networking, and accelerators [@aws2026ec2instances]. However, the variety of available options makes infrastructure selection more complex for businesses. Selecting more resources than necessary can result in unnecessary costs, while selecting insufficient resources may lead to reduced performance. Additionally, prices for identical instances can vary across AWS regions [@aws2026ondemand].
+
+Previous studies have examined EC2 pricing models and the relationship between cloud service characteristics and pricing [@portella2018pricing; @wu2021hedonic].
+
+Therefore, the business objective is not simply to select the cheapest instance, but to minimize costs while meeting the computing requirements of specific workloads.
+
+### Research Objective
+
+The primary objective of this project is to leverage data science and machine learning to support business decision-making in cloud infrastructure selection and cost management.
+
+The specific research objectives are as follows:
+
+- **Understand pricing structures:** Examine pricing patterns across hardware specifications and geographic regions.
+- **Identify infrastructure patterns:** Discover distinct infrastructure groups based on hardware characteristics.
+- **Predict infrastructure costs and characteristics:** Apply machine learning to predict instance prices, identify high-cost instances, and classify infrastructure types.
+- **Optimize resource selection:** Identify the lowest-cost infrastructure options that meet workload-specific hardware requirements.
+- **Support business decisions:** Develop a practical interactive recommendation tool to support infrastructure selection.
+
+### Target Audience
+
+This report is intended for cloud infrastructure managers, IT decision-makers, finance and budget management professionals, and business professionals interested in cloud cost optimization. Rather than emphasizing complex technical methodologies, the report focuses on key analytical findings and their practical business applications.
+
+## Data and Analytical Overview
+
+### Data Collection
+Hardware specifications and pricing data for EC2 instances were collected through the AWS Price List API [@aws2026pricingapi]. To ensure consistent pricing comparisons, the analysis focused on Linux-based On-Demand instances across four AWS regions in the United States.
+
+| Dataset Characteristics | Description |
+|---|---|
+| Data Source | AWS Price List API |
+| Collection Date | December 11, 2026 |
+| Unique Instance Types | 1,304 |
+| Instance–Region Combinations | 4,397 |
+| Variables | 40 |
+| AWS Regions | 4 |
+| Instance Categories | 6 |
+| Pricing Model | On-Demand |
+| Operating System | Linux |
+
+: Overview of the EC2 dataset {#tbl-dataset}
+
+### Data Preparation
+To ensure accurate and consistent comparisons, instances with the same operating system, pricing model, and usage conditions were selected. Hardware specification units were standardized, and the dataset was checked for missing values and duplicate records. Additionally, derived variables, such as cost per vCPU and cost per unit of memory, were created to compare cost efficiency across different infrastructure configurations.
+
+### Analytical Approach
+
+This project employed four analytical approaches:
+
+| Analytical Approach | Business Purpose |
+|---|---|
+| Exploratory Data Analysis | Understand pricing patterns and regional cost differences |
+| Unsupervised Learning | Identify infrastructure groups with similar hardware characteristics |
+| Supervised Learning | Predict prices, identify high-cost instances, and classify infrastructure |
+| Cost Optimization | Identify the lowest-cost configurations that satisfy minimum workload-specific hardware requirements |
+
+: Overview of analytical approaches and their business purposes {#tbl-approach}
+
+Together, these approaches establish an integrated analytical framework that extends from understanding cloud pricing structures to supporting practical infrastructure selection and business decision-making.
+
+## Key Findings
 
 
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
+### Hardware Characteristics and Pricing
 
-## Guidelines for Creating a Good Narrative
+**Pricing Patterns**
+The analysis revealed that CPU and memory capacity had the strongest positive relationships with EC2 instance prices. Network bandwidth and storage throughput were also strongly associated with pricing, while CPU clock speed and local storage showed relatively weaker relationships. These findings indicate that computing resource capacity is closely associated with the EC2 pricing structure.
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+The relationship between hardware characteristics and pricing is also relevant to previous research on EC2 pricing models and the hedonic pricing of cloud computing services [@portella2018pricing; @wu2021hedonic].
 
-These are just examples, you can use any structure that is suitable for your project.
+![Relationship between hardware characteristics and EC2 pricing](hardware_price_correlation.png){#fig-hardware-pricing width=100%}
 
-### Case-1: Academic-Oriented Projects
+**Cost Efficiency by Instance Category**
+However, higher hourly prices do not necessarily indicate lower cost efficiency. Compute Optimized instances offered the lowest cost per vCPU, while Memory Optimized instances provided the lowest cost per unit of memory.
 
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
+![Cost efficiency across EC2 instance categories](cost_efficiency_by_category.png){#fig-cost-efficiency width=100%}
 
-### Case-2: Business-Oriented Projects
+**Business Implications**
+Therefore, businesses should consider the type and capacity of computing resources required for their workloads rather than simply comparing hourly prices. Selecting infrastructure that aligns with workload-specific requirements can help reduce unnecessary resource allocation and improve overall cost efficiency.
 
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
+### Regional Pricing and Cost Efficiency
 
-## Final Tips
+**Regional Pricing Patterns**
+When comparing average prices across all available instances, Northern California appeared to be the least expensive region. However, a comparison of the 651 identical instance types available across all four regions revealed that Northern California was actually the most expensive region. Its median price premium was 17% relative to Northern Virginia, while Northern Virginia, Ohio, and Oregon exhibited nearly identical pricing levels. These findings demonstrate that simple price comparisons without accounting for differences in regional instance composition can lead to misleading conclusions.
 
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
+![Regional price premiums relative to Northern Virginia](regional_price_premium.png){#fig-regional-premium width=100%}
+
+**Cost-Saving Opportunities**
+Selecting the least expensive region instead of the most expensive region for the same instance type resulted in an average computing cost reduction of 15.05%. Assuming continuous instance operation, the potential cost savings amounted to an average of $360.78 per month and $4,329.41 per year. Furthermore, Northern California exhibited higher costs per vCPU and per unit of memory than the other three regions. These findings suggest that organizations can improve cost efficiency through strategic region selection without modifying their hardware configurations.
+
+![Regional cost efficiency of matched EC2 instances](regional_cost_efficiency.png){#fig-regional-efficiency width=100%}
+
+**Business Implications**
+Organizations should therefore consider regional pricing differences in addition to hardware specifications when deploying cloud infrastructure. In particular, for organizations operating large-scale infrastructure over extended periods, strategic region selection can lead to substantial cost savings. However, actual deployment decisions should consider not only computing costs but also network latency, data transfer costs, service availability, regulatory requirements, and operational needs.
+
+### Infrastructure Segmentation
+
+**Hardware-Based Infrastructure Segmentation**
+The analysis of hardware characteristics across 1,304 EC2 instance types identified three distinct infrastructure groups. The Standard Capacity group consisted of 727 instance types, the High Capacity group consisted of 538, and the Accelerator Intensive group consisted of 39. The Standard Capacity group exhibited relatively low computing resource capacity, while the High Capacity group featured higher CPU and memory capacity. The Accelerator Intensive group consisted of specialized infrastructure equipped with multiple accelerators and high network capacity. These groups did not fully align with existing AWS instance categories, providing an alternative perspective for understanding cloud infrastructure based on hardware characteristics.
+
+![Median Hardware Profiles Across Infrastructure Clusters](figures/hardware_profile_heatmap.png){#fig-hardware-profile width=100%}
+
+**Cost Efficiency Across Clusters**
+The three groups also exhibited distinct differences in hourly prices and cost per unit of computing resources. The Standard Capacity group had the lowest median hourly price at $0.41, followed by the High Capacity and Accelerator Intensive groups at $4.88 and $14.26, respectively. However, despite having an hourly price approximately 11.9 times higher than the Standard Capacity group, the High Capacity group offered approximately 8.4% lower cost per unit of memory. This finding demonstrates that higher hourly prices do not necessarily indicate lower cost efficiency, as cost efficiency can vary depending on the type and capacity of resources required.
+
+![Resource-Normalized EC2 Pricing Across Infrastructure Clusters](figures/cluster_cost_efficiency.png){#fig-cluster-efficiency width=100%}
+
+**Business Implications**
+Businesses can use hardware-based infrastructure groups alongside existing AWS instance categories to more efficiently identify suitable infrastructure options for their workloads. The Standard Capacity group may provide suitable options for general-purpose applications and small-scale workloads, while the High Capacity group may be appropriate for large-scale data processing and memory-intensive workloads. The Accelerator Intensive group may support AI training and other workloads that require hardware accelerators.
+
+However, because these groups were identified based on hardware specifications rather than actual workload performance, final infrastructure selection requires careful consideration of workload-specific requirements and additional performance validation.
+
+### Machine Learning Insights
+
+**EC2 Price Prediction**
+
+The Random Forest model explained 93.85% of the variation in EC2 hourly prices on the test dataset. Memory capacity, network bandwidth, and vCPU count were identified as the most important predictors of instance prices. These findings demonstrate that hardware specifications can be used to effectively estimate cloud infrastructure costs. However, relatively large prediction errors were observed for some high-priced and specialized instances.
+
+![Random Forest price prediction performance and residual diagnostics](figures/price_prediction.png){#fig-price-prediction width=100%}
+
+**High-Cost Instance Identification**
+
+The Logistic Regression model identified high-cost instances using 20 predictor variables and achieved an F1-score of 0.9214 on the test dataset. These results demonstrate that hardware characteristics can be used to identify infrastructure that is likely to incur relatively high costs. Organizations can use this information to review potentially expensive infrastructure candidates in advance and establish priorities for budget management.
+
+![Comparison of high-cost instance classification performance across three machine learning models](figures/high_cost_classification.png){#fig-high-cost-classification width=100%}
+
+**Workload Category Classification**
+
+The Decision Tree model classified AWS instance categories based on hardware specifications and achieved a macro F1-score of 0.9600 on the test dataset. Memory capacity per vCPU, EBS throughput, and local storage capacity were identified as the most important features for distinguishing infrastructure categories. However, some hardware characteristics overlapped between Memory Optimized and Storage Optimized instances. These findings highlight the limitations of relying exclusively on existing AWS categories when selecting cloud infrastructure.
+
+![Workload category classification performance](figures/workload_classification.png){#fig-workload-classification width=100%}
+
+**Business Implications**
+
+These findings can support cloud cost estimation, high-cost infrastructure identification, and the selection of infrastructure candidates for different workloads. In particular, the absolute capacity of computing resources played an important role in price prediction, while resource ratios and storage characteristics were important for infrastructure category classification. However, since these machine learning models do not evaluate actual workload performance, they should be used as supplementary decision-support tools rather than definitive solutions for infrastructure selection.
+
+### Cloud Infrastructure Cost Optimization
+
+**Workload-Based Infrastructure Selection**
+
+The constraint-based optimization framework identified the lowest-cost EC2 configurations for six illustrative workload scenarios based on their minimum hardware requirements. The optimal configurations varied depending on computing, memory, storage, networking, and accelerator requirements. These findings demonstrate that cost-effective infrastructure selection requires consideration of workload-specific resource requirements rather than simply selecting the lowest-priced instance.
+
+Previous research has explored performance prediction and adaptive cloud configuration selection for data analytics workloads [@venkataraman2016ernest; @alipourfard2017cherrypick]. While these studies focus on workload performance and configuration optimization, this project focuses on minimizing infrastructure costs subject to predefined hardware requirements.
+
+**Potential Cost Savings**
+
+Across the six workload scenarios, selecting the lowest-cost feasible configuration reduced estimated compute costs by approximately 75.1% to 94.4% relative to the median price of eligible configurations. The web application server scenario achieved the highest percentage reduction of 94.4%, while the high-performance computing scenario generated the largest estimated annual cost reduction of approximately $98,232. The AI and accelerated computing scenario also demonstrated substantial potential annual savings of approximately $54,785.
+
+![Potential monthly compute cost savings across workload scenarios](figures/workload_cost_savings.png){#fig-workload-savings width=100%}
+
+**Regional Cost Optimization**
+
+Ohio offered a minimum-cost configuration for all six workload scenarios, while Northern California had higher minimum feasible costs in every scenario. These findings demonstrate that comparing infrastructure options across regions can provide additional cost-saving opportunities, even when the same minimum hardware requirements must be satisfied.
+
+![Regional cost premiums across workload scenarios](figures/regional_optimization.png){#fig-regional-optimization width=100%}
+
+**Business Implications**
+
+Organizations can improve cloud cost efficiency by identifying workload-specific resource requirements, comparing eligible infrastructure configurations, and evaluating regional deployment options. This approach can also support infrastructure budgeting and reduce unnecessary spending on oversized resources.
+
+However, the estimated savings represent potential compute cost reductions relative to a hypothetical pricing benchmark rather than realized organizational savings. Actual workload performance, hardware compatibility, regional latency, and additional operational expenses must be evaluated before making final deployment decisions.
+
+### Interactive Recommendation Tool
+
+**Development and Functionality**
+
+An interactive EC2 recommendation tool was developed to translate the analytical findings into a practical decision-support application. The tool allows users to specify workload-specific hardware requirements, including CPU, memory, storage, networking, and accelerator requirements, and identify cost-effective infrastructure configurations.
+
+The application filters available EC2 instances based on user-defined requirements and ranks eligible configurations according to their observed prices. Users can also compare regional deployment options and estimate hourly, monthly, and annual compute costs based on their expected operating duration.
+
+![Interactive EC2 cost optimization and infrastructure recommendation tool](figures/interactive_tool.png){#fig-interactive-tool width=100%}
+
+For example, when a user specifies a minimum of four vCPUs, 16 GiB of memory, and 730 monthly operating hours, the tool identifies 3,533 feasible instance-region combinations across all four AWS regions. One of the lowest-cost configurations is the t4g.xlarge instance in Northern Virginia, with an estimated monthly compute cost of $98.11 and an annual compute cost of $1,177.34. This represents a potential cost reduction of 94.44% relative to the median feasible price.
+
+**Practical Applications**
+
+The interactive tool enables organizations to explore customized infrastructure requirements rather than relying exclusively on predefined workload scenarios. By automating the comparison of eligible configurations, the application reduces the need to manually evaluate thousands of EC2 instance-region combinations.
+
+**Business Value**
+
+The recommendation tool provides a practical starting point for infrastructure selection, resource planning, and budget management. It demonstrates how data-driven optimization can support business decisions by connecting workload requirements with cost-effective infrastructure options.
+
+However, the recommendations are based on hardware specifications and observed AWS prices rather than actual workload performance. Therefore, additional performance testing and compatibility assessments are necessary before final deployment decisions.
+
+## Business Implications
+
+### Infrastructure Selection and Resource Efficiency
+
+The findings demonstrate that effective cloud infrastructure selection requires a comprehensive understanding of workload requirements, hardware characteristics, and pricing structures. Selecting infrastructure based solely on hourly prices or existing AWS instance categories may result in inefficient resource allocation. A workload-based approach can help organizations identify suitable configurations while avoiding unnecessary spending on excess computing capacity.
+
+### Cloud Budget Planning and Cost Management
+
+The regional pricing analysis and cost optimization results highlight opportunities to improve infrastructure budget management. Comparing eligible configurations across AWS regions can help organizations identify potential cost savings. Furthermore, machine learning models can support preliminary cost estimation and the identification of potentially expensive infrastructure options, enabling more informed financial planning.
+
+### Data-Driven Infrastructure Decision-Making
+
+Integrating exploratory data analysis, machine learning, and constraint-based optimization provides a systematic framework for cloud infrastructure selection. Rather than manually evaluating thousands of available configurations, organizations can use analytical insights to narrow down suitable options and make more informed decisions.
+
+### Bridging Technical and Business Requirements
+
+The interactive recommendation tool helps bridge the gap between technical infrastructure requirements and business financial objectives. By translating hardware requirements into estimated infrastructure costs, the tool can support communication between IT teams, infrastructure managers, and financial decision-makers. This approach enables organizations to consider technical suitability and financial efficiency simultaneously while retaining the need for engineering judgment and performance validation.
+
+## Strategic Recommendations
+
+### Adopt Workload-Based Resource Selection
+
+Organizations should define their workload-specific hardware requirements before selecting cloud infrastructure. Minimum requirements for CPU, memory, storage, networking, and accelerators should be established to avoid unnecessary spending on oversized or excessively specialized instances.
+
+### Evaluate Regional Deployment Options
+
+Organizations should compare infrastructure prices across eligible AWS regions rather than automatically selecting a preferred region. However, regional deployment decisions should also consider latency, data residency requirements, service availability, and additional operational costs.
+
+### Consider Resource-Level Cost Efficiency
+
+Infrastructure selection should consider both absolute hourly prices and resource-normalized pricing metrics, such as cost per vCPU and cost per GiB of memory. Higher-priced instances may provide greater cost efficiency for workloads requiring substantial computing resources.
+
+### Integrate Data-Driven Decision-Support Tools
+
+Organizations should incorporate machine learning and constraint-based optimization into infrastructure planning and budget management processes. The interactive recommendation tool can be used to identify cost-effective configurations, compare alternative deployment options, and estimate infrastructure expenses before deployment.
+
+### Validate Performance Before Deployment
+
+Before making final infrastructure decisions, organizations should conduct workload-specific performance benchmarks and evaluate hardware compatibility. Previous research on cloud performance prediction and configuration optimization provides relevant approaches for evaluating infrastructure beyond hardware specifications alone [@venkataraman2016ernest; @alipourfard2017cherrypick].
+
+Actual resource utilization and operational costs should also be monitored regularly to identify further optimization opportunities as business requirements evolve.
+
+## Limitations and Future Directions
+
+The following table summarizes the key limitations of this study and potential directions for future research.
+
+| Limitations | Future Directions |
+|---|---|
+| **Limited Data Coverage:** The analysis was restricted to AWS EC2 Linux On-Demand instances across four U.S. regions. | Expand the analysis to additional regions, pricing models, and cloud providers. |
+| **Static Pricing Data:** The dataset represents a pricing snapshot collected at a specific point in time. | Incorporate historical pricing data and automated pricing updates. |
+| **Lack of Performance Benchmarks:** Hardware specifications do not necessarily reflect actual workload performance or hardware compatibility. | Incorporate workload-specific benchmarks to evaluate price-performance efficiency. |
+| **Limited Cost Coverage:** The analysis primarily considered EC2 compute costs rather than total operational expenses. | Develop a total cost of ownership (TCO) framework that includes storage, data transfer, licensing, and operational costs. |
+| **Model Limitations:** Prediction errors remained for some specialized instances, and hardware-based clustering may not fully capture infrastructure diversity. | Improve model performance and conduct additional validation across instance families and hardware configurations. |
+| **Optimization Assumptions:** Estimated savings were measured relative to the median feasible price rather than actual organizational expenditures. | Validate the optimization framework using real-world workload requirements and organizational spending data, and incorporate performance and operational constraints. |
+
+: Summary of Research Limitations and Future Directions {#tbl-limitations}
+
+Addressing these limitations could extend the current cost optimization framework toward a more comprehensive infrastructure decision-support system that considers cost, performance, compatibility, and operational requirements simultaneously.
+
+## Conclusion
+
+This study examined how data science and machine learning can help organizations understand, predict, and optimize cloud computing costs. Using AWS EC2 pricing and hardware specification data, the study integrated exploratory data analysis, unsupervised learning, supervised learning, and constraint-based optimization to develop a comprehensive framework for cloud infrastructure selection.
+
+The findings revealed that cloud infrastructure pricing is closely associated with hardware characteristics, resource capacity, and geographic location. Hardware-based clustering identified three distinct infrastructure groups, while the Random Forest regression model explained approximately 93.85% of the variation in hourly prices on the held-out test set. Furthermore, workload-based optimization demonstrated potential compute cost reductions ranging from 75.1% to 94.4% relative to the median price of eligible configurations across six illustrative workload scenarios.
+
+The interactive recommendation tool translated these analytical findings into a practical decision-support application for infrastructure selection and budget planning. Ultimately, effective cloud cost optimization is not simply about selecting the lowest-priced infrastructure but about identifying cost-effective configurations that satisfy specific workload requirements. Although additional performance validation and operational considerations are necessary, this study demonstrates how data-driven approaches can support more informed, systematic, and cost-efficient cloud infrastructure decisions.
+
+## References
+
+::: {#refs}
+:::
