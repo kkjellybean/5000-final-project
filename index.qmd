@@ -1,12 +1,17 @@
 ---
-title: "Cloud Computing Cost Optimization"
-subtitle: "Understanding Pricing Patterns, Predicting Infrastructure Costs, and Optimizing Cloud Resource Selection"
+title: "Landing Page"
+subtitle: "Cloud Computing Cost Optimization"
 author: "Kyunghye Kang"
 toc: true
 toc-depth: 2
+bibliography: assets/references.bib
+link-citations: true
+nocite: '@*'
 ---
 
-## Introduction
+![](assets/aws-cloud.png){width=320px fig-align="center"}
+
+## Project Overview
 
 Cloud computing allows organizations to use computing resources on demand without building their own physical infrastructure. There are many cloud service providers, and among them, Amazon Web Services (AWS) is one of the most popular. AWS's Elastic Compute Cloud (EC2) provides a wide range of instance types to satisfy customers' diverse computing requirements. These instance types have different characteristics depending on their hardware specifications.
 
@@ -22,20 +27,19 @@ However, choosing the cheapest instance is not always the most efficient approac
 
 This project has practical value because it aims to help organizations, data scientists, and cloud infrastructure managers make informed decisions. The price prediction model can be utilized to estimate infrastructure costs, while the cost optimization analysis helps identify cost-effective infrastructure candidates that satisfy given computing requirements. Ultimately, this project aims to demonstrate how data science can be utilized to manage business costs and support decision-making.
 
-
 ## Literature Review
 
 **Cloud Computing Economics**
 
-Armbrust et al. (2010) explain the economic benefits of cloud computing and the importance of managing resources efficiently. Cloud computing helps organizations reduce the burden of initial infrastructure investment and use computing resources flexibly. However, allocating excessive resources can incur unnecessary costs, while having insufficient resources can lead to the loss of business opportunities. This study highlights the importance of choosing appropriate infrastructure to meet organizations' computing requirements [@armbrust2010cloud].
+Previous research highlights the economic benefits of cloud computing and the importance of managing resources efficiently. Cloud computing helps organizations reduce the burden of initial infrastructure investment and use computing resources flexibly. However, allocating excessive resources can incur unnecessary costs, while having insufficient resources can lead to the loss of business opportunities. These findings highlight the importance of choosing appropriate infrastructure to meet organizations' computing requirements [@armbrust2010cloud].
 
 **Cloud Pricing and Prediction**
 
-Previous studies have examined the relationship between infrastructure features and pricing. Portella et al. statistically analyzed the pricing structure of AWS EC2 and used regression models to examine the relationship between hardware features and pricing [@portella2018pricing]. Moreover, Wu et al. used a hedonic pricing model to examine how different characteristics of cloud services are reflected in prices [@wu2021hedonic]. Based on these approaches, this project analyzes various hardware features and regional price differences and compares the price prediction performance of multiple machine learning models.
+Previous studies have examined the relationship between infrastructure features and pricing. Statistical analysis and regression models have been used to examine the relationship between AWS EC2 hardware features and pricing [@portella2018pricing]. Moreover, hedonic pricing models have been used to examine how different characteristics of cloud services are reflected in prices [@wu2021hedonic]. Based on these approaches, this project analyzes various hardware features and regional price differences and compares the price prediction performance of multiple machine learning models.
 
 **Cloud Resource Optimization**
 
-Previous studies have also explored cloud cost optimization and appropriate infrastructure selection. Venkataraman et al. (2016) developed a performance prediction system called Ernest and proposed an approach to selecting suitable cloud configurations for large-scale data analytics workloads [@venkataraman2016ernest]. Alipourfard et al. (2017) developed a system called CherryPick and used Bayesian optimization to explore cost-effective cloud configurations [@alipourfard2017cherrypick]. These studies highlight the importance of considering both costs and workload requirements when selecting cloud infrastructure.
+Previous studies have also explored cloud cost optimization and appropriate infrastructure selection. Ernest, a performance prediction system, was developed to identify suitable cloud configurations for large-scale data analytics workloads [@venkataraman2016ernest]. Another system, CherryPick, uses Bayesian optimization to explore cost-effective cloud configurations [@alipourfard2017cherrypick]. These studies highlight the importance of considering both costs and workload requirements when selecting cloud infrastructure.
 
 **Research Gap and Project Contribution**
 
@@ -43,25 +47,53 @@ Previous studies have proposed different approaches to cloud pricing modeling, p
 
 Instead of measuring actual application performance, this project uses publicly available AWS pricing data and hardware specifications to identify cost-effective infrastructure candidates that meet given computing requirements. Furthermore, the analytical results are incorporated into an interactive recommendation tool to support users' practical decision-making.
 
-## Research Questions
+**Research Gap and Project Contribution**
 
-1. Which infrastructure characteristics are most strongly associated with AWS EC2 pricing?
+Previous studies have proposed different approaches to cloud pricing modeling, performance prediction, and infrastructure optimization. This project differs from these studies by integrating exploratory data analysis, unsupervised learning, supervised learning, and cost optimization into a single analytical framework.
 
-2. How do EC2 prices vary across regions after accounting for differences in instance availability, and what cost-saving opportunities exist?
+Instead of measuring actual application performance, this project uses publicly available AWS pricing data and hardware specifications to identify cost-effective infrastructure candidates that meet given computing requirements. Furthermore, the analytical results are incorporated into an interactive recommendation tool to support users' practical decision-making.
 
-3. How do hardware-based infrastructure clusters differ from existing AWS instance categories, and what do these clusters reveal about resource capacity and cost efficiency?
+## Data Science Questions
 
-4. How accurately can machine learning models predict EC2 prices for previously unseen instance types, and which features contribute most to pricing differences?
+This project investigates AWS EC2 pricing and infrastructure cost efficiency through four analytical perspectives: exploratory data analysis, unsupervised learning, supervised learning, and cost optimization.
 
-5. How reliably can machine learning identify high-cost EC2 instances, and which infrastructure characteristics distinguish them from other instances?
+**Main Research Question**
 
-6. To what extent can hardware specifications explain AWS workload categories, and where do these categories overlap?
+How can data science and machine learning help organizations understand AWS EC2 pricing, predict infrastructure costs, and identify cost-effective cloud resources that satisfy their computational requirements?
 
-7. How can organizations minimize EC2 infrastructure costs while satisfying their computational requirements?
+1. **Exploratory Data Analysis – Hardware Characteristics and Pricing**
+
+   Which infrastructure characteristics are most strongly associated with AWS EC2 pricing, and how does cost efficiency vary across different hardware configurations and instance categories?
+
+2. **Exploratory Data Analysis – Regional Pricing and Cost Efficiency**
+
+   How do EC2 prices vary across AWS regions after accounting for differences in instance availability, and what cost-saving opportunities can be identified through regional price comparisons?
+
+3. **Unsupervised Learning – Infrastructure Segmentation**
+
+   What infrastructure profiles emerge when EC2 instances are clustered based on their hardware specifications? How do these clusters differ from existing AWS instance categories, and what do they reveal about resource capacity and cost efficiency?
+
+4. **Supervised Learning (Regression) – Price Prediction**
+
+   How accurately can machine learning models predict EC2 prices for previously unseen instance types, and which infrastructure characteristics contribute most to pricing differences?
+
+5. **Supervised Learning (Binary Classification) – High-Cost Instance Identification**
+
+   How reliably can machine learning models distinguish high-cost EC2 instances from other instances, and which infrastructure characteristics are most informative in identifying high-cost infrastructure?
+
+6. **Supervised Learning (Multiclass Classification) – Workload Category Prediction**
+
+   To what extent can hardware specifications explain AWS instance categories, and what do classification performance, feature importance, and confusion patterns reveal about the similarities and differences between these categories?
+
+7. **Cost Optimization – Workload-Based Resource Selection**
+
+   How can organizations minimize EC2 infrastructure costs while satisfying workload-specific computational requirements, and what potential cost savings can be achieved through hardware and regional selection?
+
+Together, these questions establish an analytical framework that moves from understanding cloud pricing patterns to identifying infrastructure profiles, developing predictive models, and supporting practical cost optimization decisions. The findings are ultimately integrated into an interactive recommendation tool that enables users to identify cost-effective EC2 instances based on their specific computational requirements.
 
 ## Data Overview
 
-This project collected data using the AWS Price List API [@aws2026pricingapi]. The data includes hardware specifications and hourly prices of EC2 instances across four AWS regions in the United States.
+The data for this project was obtained from the AWS Price List API [@aws2026pricingapi]. The dataset contains hardware specifications and hourly On-Demand prices for Amazon EC2 instances across four U.S. AWS regions.
 
 After data preprocessing, the final dataset consists of 1,304 unique instance types, 4,397 instance-region configurations, and 40 variables. Key variables include vCPU, memory, network bandwidth, storage, accelerator specifications, and hourly prices.
 
@@ -97,31 +129,6 @@ For more details, see the [Data Collection](technical-details/data-collection/ma
 - [Interactive Recommendation Tool](technical-details/cost-optimization/ec2_optimizer.html)
 - [Progress Log](technical-details/progress-log.qmd)
 - [LLM Usage Log](technical-details/llm-usage-log.qmd)
-
-## About Me
-
-:::: {.columns}
-
-::: {.column width="28%"}
-
-![Kyunghye Kang](assets/profile.jpg){width="90%" fig-alt="Profile photo of Kyunghye Kang"}
-
-[GitHub](https://github.com/kkjellybean)
-
-:::
-
-::: {.column width="72%"}
-
-Kyunghye Kang is an M.S. student in the Data Science and Analytics program at Georgetown University. She received her B.A. in Economics with a minor in Sociology from the University of Texas at Austin.
-
-Kyunghye has professional experience at Hewlett Packard Enterprise (HPE), where she gained an understanding of enterprise IT infrastructure and business requirements. Building on this industry experience, her long-term career goal is to leverage data science to solve real-world business problems and support data-driven decision-making in the technology industry.
-
-Through this project, she combines her previous IT industry experience with her knowledge of data science to explore cost optimization strategies for cloud computing infrastructure.
-
-:::
-
-::::
-
 
 ## References
 

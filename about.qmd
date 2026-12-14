@@ -1,0 +1,26 @@
+---
+title: "About Me"
+toc: false
+---
+
+:::: {.columns}
+
+::: {.column width="28%"}
+
+![Kyunghye Kang](assets/profile.jpg){width="90%" fig-alt="Profile photo of Kyunghye Kang"}
+
+[GitHub](https://github.com/kkjellybean)
+
+:::
+
+::: {.column width="72%"}
+
+Kyunghye Kang is an M.S. student in the Data Science and Analytics program at Georgetown University. She received her B.A. in Economics with a minor in Sociology from the University of Texas at Austin.
+
+Kyunghye has professional experience at Hewlett Packard Enterprise (HPE), where she gained an understanding of enterprise IT infrastructure and business requirements. Building on this industry experience, her long-term career goal is to leverage data science to solve real-world business problems and support data-driven decision-making in the technology industry.
+
+Through this project, she combines her previous IT industry experience with her knowledge of data science to explore cost optimization strategies for cloud computing infrastructure.
+
+:::
+
+::::
