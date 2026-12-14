@@ -13,11 +13,17 @@ nocite: '@*'
 
 ## Project Overview
 
-Cloud computing allows organizations to use computing resources on demand without building their own physical infrastructure. There are many cloud service providers, and among them, Amazon Web Services (AWS) is one of the most popular. AWS's Elastic Compute Cloud (EC2) provides a wide range of instance types to satisfy customers' diverse computing requirements. These instance types have different characteristics depending on their hardware specifications.
+**With thousands of cloud infrastructure options available, how can organizations know whether they are paying more than necessary?**
 
-However, due to differences in hardware specifications and complex pricing structures, it can be challenging for organizations to choose the right cloud infrastructure. Even for the same instance type, prices can vary across regions, and choosing more computing resources than necessary can lead to unnecessary costs. Therefore, to manage cloud resources efficiently, it is important to understand the relationship between hardware features and pricing.
+Cloud computing has transformed the way organizations access and manage IT infrastructure. However, greater flexibility comes with greater complexity. With diverse hardware specifications, instance types, and regional pricing differences, selecting the right cloud infrastructure can be a challenging decision.
 
-This project aims to use data science techniques to understand the pricing structure of AWS EC2 and identify cost-efficient infrastructure resources. This project analyzes 1,304 unique instance types and 4,397 instance-region configurations across four U.S. AWS regions. Using exploratory data analysis (EDA), unsupervised learning, supervised learning, and cost optimization, I investigated factors that affect pricing and the characteristics of cloud infrastructure. Finally, this project includes an interactive recommendation tool that allows users to find cost-effective instances based on their computing requirements.
+Amazon Web Services (AWS) offers a wide range of EC2 instances designed for different computing workloads. Choosing the most expensive instance does not necessarily mean choosing the most suitable one, while selecting the cheapest option may not satisfy a workload's requirements. The challenge is finding the right balance between resource capacity and cost.
+
+This project approaches cloud infrastructure selection as a data science problem. By analyzing 1,304 unique EC2 instance types and 4,397 instance-region configurations across four U.S. AWS regions, this project aims to uncover pricing patterns, identify infrastructure profiles, predict costs, and discover cost-saving opportunities.
+
+Through exploratory data analysis (EDA), unsupervised learning, supervised learning, and cost optimization, this project moves beyond descriptive analysis toward practical business decision-making. The findings are ultimately integrated into an interactive recommendation tool that helps users identify cost-effective cloud infrastructure based on their specific computational requirements.
+
+The ultimate goal is simple: choose the right cloud resources, not just more resources.
 
 ## Motivation and Significance
 

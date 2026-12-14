@@ -1,0 +1,88 @@
+## Methodology
+
+### Data Preparation and Feature Selection
+
+The original dataset of 4,397 instance-region observations is transformed into 1,304 unique EC2 instance types to avoid overrepresenting instances available in multiple regions.
+
+Eight numerical hardware features are selected based on data completeness, distributional characteristics, correlation analysis, feature redundancy, and technical relevance.
+
+| Feature | Infrastructure Characteristic |
+|---|---|
+| vCPU | Computational capacity |
+| Memory (GiB) | Memory capacity |
+| Clock Speed (GHz) | Processor frequency |
+| Network Bandwidth (Gbps) | Network capacity |
+| EBS Throughput (Mbps) | Storage throughput |
+| Local Storage (GB) | Local storage capacity |
+| GPU Count | Accelerator resources |
+| Memory per vCPU | Memory-to-compute balance |
+
+Pricing information and existing AWS instance categories are excluded from model training and retained for post-clustering interpretation.
+
+### Preprocessing
+
+The preprocessing procedures include:
+
+- Median imputation for missing numerical values
+- Preservation of valid zero-valued observations
+- Logarithmic transformation of selected skewed features
+- Standardization of numerical features
+
+These procedures reduce the influence of skewed distributions and differences in measurement scales.
+
+### Dimensionality Reduction
+
+Two complementary dimensionality reduction techniques are applied.
+
+| Method | Purpose | Evaluation |
+|---|---|---|
+| PCA | Identify dominant hardware characteristics and reduce dimensionality | Explained variance, component loadings, trustworthiness |
+| t-SNE | Visualize nonlinear relationships and local neighborhood structures | Perplexity analysis, trustworthiness |
+
+PCA and t-SNE are compared to evaluate their ability to preserve infrastructure relationships and reveal underlying patterns.
+
+The original eight transformed and standardized features are retained for clustering to avoid potential information loss and distortions introduced by dimensionality reduction.
+
+### Clustering Algorithms
+
+Three clustering algorithms are evaluated.
+
+| Algorithm | Approach | Key Parameters |
+|---|---|---|
+| K-means | Centroid-based clustering | Number of clusters |
+| DBSCAN | Density-based clustering | Epsilon, minimum samples |
+| Hierarchical Clustering | Agglomerative clustering | Number of clusters, linkage method |
+
+K-means is evaluated using the elbow method and silhouette analysis. DBSCAN is examined across alternative neighborhood parameters, while hierarchical clustering compares Ward, complete, and average linkage methods.
+
+### Model Evaluation and Selection
+
+Clustering performance is evaluated using internal and external validation metrics.
+
+| Evaluation | Metrics |
+|---|---|
+| Internal Validation | Silhouette Score, Davies-Bouldin Index, Calinski-Harabasz Index |
+| External Evaluation | Adjusted Rand Index (ARI), Normalized Mutual Information (NMI) |
+| Practical Evaluation | Cluster balance, observation coverage, noise proportion, interpretability |
+
+Existing AWS instance categories serve as external reference labels rather than definitive ground truth.
+
+Final model selection considers both statistical validation metrics and the practical usefulness of the resulting infrastructure groups.
+
+### Cluster Profiling and Cost Analysis
+
+The discovered infrastructure groups are examined using their original hardware specifications, AWS category composition, and pricing characteristics.
+
+Cost efficiency is evaluated using:
+
+- Median hourly price
+- Price per vCPU
+- Price per GiB of memory
+
+This post-clustering analysis connects hardware-based infrastructure segmentation to practical cloud resource selection and cost optimization.
+
+### Software and Reproducibility
+
+The analysis is implemented in Python using NumPy, pandas, Matplotlib, Seaborn, SciPy, and scikit-learn.
+
+A fixed random seed of 42 is used where applicable to improve reproducibility.

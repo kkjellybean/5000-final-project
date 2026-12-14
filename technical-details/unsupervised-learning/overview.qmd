@@ -1,0 +1,28 @@
+## Overview
+
+Cloud infrastructure selection requires an understanding of how different hardware configurations relate to resource capacity, workload requirements, and cost efficiency.
+
+Although AWS provides predefined instance categories based on intended use cases, these categories may not fully capture the underlying similarities and differences among infrastructure configurations.
+
+This section applies unsupervised machine learning to identify hidden patterns, explore relationships among hardware characteristics, and discover data-driven infrastructure groups.
+
+The analysis uses 1,304 unique EC2 instance types and eight numerical hardware features derived from 4,397 instance-region observations across four U.S. AWS regions.
+
+### Research Questions
+
+**RQ3. Infrastructure Segmentation and Cost Efficiency**
+
+What infrastructure profiles emerge when EC2 instances are clustered based on their hardware specifications? How do these clusters differ from existing AWS instance categories, and what do they reveal about resource capacity and cost efficiency?
+
+### Analytical Objectives
+
+- Prepare an instance-level dataset for unsupervised learning.
+- Identify underlying relationships among hardware characteristics.
+- Explore infrastructure patterns using PCA and t-SNE.
+- Develop and compare K-means, DBSCAN, and Hierarchical Clustering models.
+- Evaluate clustering quality using internal and external validation metrics.
+- Identify interpretable hardware-based infrastructure groups.
+- Compare discovered clusters with existing AWS instance categories.
+- Examine differences in resource capacity, pricing, and cost efficiency across infrastructure groups.
+
+Together, these analyses provide a foundation for understanding the underlying structure of AWS EC2 infrastructure and support data-driven resource selection and workload-based cost optimization.
