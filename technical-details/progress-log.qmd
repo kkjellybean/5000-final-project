@@ -1,47 +1,158 @@
 ---
-title: "Progress log"
+title: "Project Progress & Contribution Log"
 ---
 
-Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
+This page documents the development of the Cloud Computing Cost Optimization project, including major analytical milestones, technical decisions, and individual contributions.
 
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
+The progress log is organized chronologically based on the project's Git commit history.
+
+---
 
 ## To-do
 
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
+- [x] Review project instructions and explore potential research topics
+- [x] Define the project topic, objectives, and research questions
+- [x] Initialize the GitHub repository and Quarto website structure
+- [x] Collect AWS EC2 pricing and hardware data from four U.S. regions
+- [x] Complete data collection and document data sources
+- [x] Clean and validate the dataset
+- [x] Engineer hardware and cost efficiency features
+- [x] Conduct exploratory data analysis
+- [x] Implement PCA and t-SNE
+- [x] Implement K-means, DBSCAN, and Hierarchical Clustering
+- [x] Compare clustering models and interpret infrastructure profiles
+- [x] Develop regression models for EC2 price prediction
+- [x] Develop binary classification models for high-cost instance identification
+- [x] Develop multiclass classification models for AWS instance categories
+- [x] Evaluate predictive performance and feature importance
+- [x] Develop a workload-based cost optimization framework
+- [x] Implement an interactive EC2 recommendation tool
+- [x] Conduct resource requirement sensitivity analysis
+- [x] Complete technical methods and analytical documentation
+- [x] Write the landing page and literature review
+- [x] Write the final project report
+- [x] Create a dedicated About Me page
+- [x] Update website navigation and presentation
+- [x] Write the Progress Log
+- [ ] Complete the LLM Usage Log
+- [ ] Conduct final proofreading, link checks, and Quarto rendering
+- [ ] Verify Georgetown Domains deployment
+- [ ] Submit the final project
 
-... etc 
+---
 
-## Member-1:
+## Member-1
 
-Provide their name, a link to their "About Me" page.
+**Name:** Kyunghye Kang
 
-Also, describe a log of their project roles.
+**About Me:** [About Me](../about.qmd)
 
-**Weekly project contribution log:**
+### Overall Project Roles
 
+This project was completed individually. My responsibilities included:
 
-**T: 10-15-2024** 
+- Project planning, research design, and timeline management
+- AWS API data collection, data cleaning, and feature engineering
+- Exploratory data analysis and statistical evaluation
+- Dimensionality reduction and unsupervised learning
+- Supervised learning, hyperparameter tuning, and model evaluation
+- Cloud infrastructure cost optimization
+- Interactive recommendation tool development
+- Technical documentation and reproducibility
+- Literature review, report writing, and visualization
+- Quarto website development and GitHub repository management
+- LLM usage documentation and project progress tracking
 
-* [x] Coordinate with team member to set up weekly meeting time 
+### Weekly Project Contribution Log
 
+**Sa: 12-12-2026**
 
-**M: 10-14-2024** 
+*Data Collection and Data Cleaning*
 
-* [x] Do a first draft of the project landing page 
+- [x] Initialized the project repository and analytical workflow.
+- [x] Selected four U.S. AWS regions and retrieved EC2 pricing data through the AWS Price List API.
+- [x] Inspected raw pricing records and implemented sequential data filtering.
+- [x] Standardized hardware specifications, numerical variables, and measurement units.
+- [x] Investigated missing values, outliers, and duplicate observations.
+- [x] Engineered hardware allocation ratios and cost efficiency metrics.
+- [x] Validated the cleaned dataset and completed technical documentation.
 
+*Exploratory Data Analysis*
 
-## Member-2
+- [x] Conducted univariate, bivariate, and multivariate analyses.
+- [x] Examined hardware distributions, feature correlations, and class imbalance.
+- [x] Evaluated logarithmic transformations and feature standardization.
+- [x] Compared matched EC2 instance prices across AWS regions.
+- [x] Investigated regional pricing premiums and resource-normalized cost efficiency.
+- [x] Summarized key findings and implications for machine learning.
 
-Provide their name, a link to their "About Me" page.
+*Unsupervised Learning*
 
-Also, describe a log of their project roles.
+- [x] Constructed an instance-level dataset for hardware-based clustering.
+- [x] Conducted feature selection, missing-value treatment, and standardization.
+- [x] Implemented PCA, evaluated explained variance, and interpreted principal components.
 
-**Weekly project contribution log:**
+---
 
+**Su: 12-13-2026**
 
-**W: 10-16-2024** 
+*Dimensionality Reduction and Clustering*
 
-* [x] Attend first group meeting
+- [x] Implemented t-SNE and evaluated alternative perplexity values.
+- [x] Compared PCA and t-SNE using visualization and neighborhood preservation metrics.
+- [x] Implemented K-means, DBSCAN, and Hierarchical Clustering.
+- [x] Conducted hyperparameter evaluation and clustering model selection.
+- [x] Compared clustering performance using internal and external validation metrics.
+- [x] Profiled infrastructure groups and evaluated their cost efficiency.
+- [x] Documented clustering findings, practical implications, and limitations.
+
+*Supervised Learning*
+
+- [x] Prepared regression, binary classification, and multiclass classification datasets.
+- [x] Implemented feature selection and preprocessing pipelines.
+- [x] Developed and compared EC2 price prediction models.
+- [x] Developed high-cost instance classification models.
+- [x] Developed AWS instance category classification models.
+- [x] Conducted cross-validation, hyperparameter tuning, and held-out test evaluation.
+- [x] Examined permutation feature importance and prediction errors.
+- [x] Completed supervised learning documentation and summarized methodological limitations.
+
+*Cost Optimization and Interactive Tool*
+
+- [x] Designed a workload-based cloud infrastructure optimization framework.
+- [x] Defined representative computing workload scenarios.
+- [x] Implemented and validated the resource selection algorithm.
+- [x] Estimated potential cost savings across workloads and AWS regions.
+- [x] Developed and validated an interactive EC2 recommendation tool.
+- [x] Conducted resource requirement sensitivity analysis.
+
+---
+
+**M: 12-14-2026**
+
+*Final Report and Website Development*
+
+- [x] Completed the landing page and literature review.
+- [x] Refined the research questions and project objectives.
+- [x] Integrated analytical findings into the final project report.
+- [x] Exported visualizations and completed figure captions and references.
+- [x] Documented business implications, strategic recommendations, and research limitations.
+- [x] Redesigned the landing page and created a dedicated About Me page.
+- [x] Updated the website navigation structure.
+- [x] Refined the unsupervised and supervised learning methodology sections.
+- [x] Compiled the project contribution log using the Git commit history.
+
+*Final Submission Preparation*
+
+- [ ] Complete the LLM Usage Log.
+- [ ] Remove remaining instructional templates.
+- [ ] Render and validate the complete Quarto website.
+- [ ] Verify Georgetown Domains deployment.
+- [ ] Commit and push final project updates.
+- [ ] Submit the final project.
+
+---
+
+The detailed development history is available in the project's GitHub repository.
+
+[View Git Commit History](https://github.com/kkjellybean/5000-final-project/commits/main/)
