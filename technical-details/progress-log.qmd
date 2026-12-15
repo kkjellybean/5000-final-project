@@ -34,10 +34,6 @@ The progress log is organized chronologically based on the project's Git commit 
 - [x] Create a dedicated About Me page
 - [x] Update website navigation and presentation
 - [x] Write the Progress Log
-- [ ] Complete the LLM Usage Log
-- [ ] Conduct final proofreading, link checks, and Quarto rendering
-- [ ] Verify Georgetown Domains deployment
-- [ ] Submit the final project
 
 ---
 
@@ -142,14 +138,7 @@ This project was completed individually. My responsibilities included:
 - [x] Refined the unsupervised and supervised learning methodology sections.
 - [x] Compiled the project contribution log using the Git commit history.
 
-*Final Submission Preparation*
 
-- [ ] Complete the LLM Usage Log.
-- [ ] Remove remaining instructional templates.
-- [ ] Render and validate the complete Quarto website.
-- [ ] Verify Georgetown Domains deployment.
-- [ ] Commit and push final project updates.
-- [ ] Submit the final project.
 
 ---
 
