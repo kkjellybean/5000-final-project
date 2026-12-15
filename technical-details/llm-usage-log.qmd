@@ -20,3 +20,18 @@ Throughout this project, ChatGPT (OpenAI) was used as a supporting tool for brai
 
 - Debugging Python code and troubleshooting Quarto rendering issues.
 - Refining data preprocessing, machine learning pipelines, and visualizations.
+
+## Additional Learning and Methodological Exploration
+
+To better address the research questions, I used ChatGPT to explore, understand, and implement additional analytical methods beyond the core course requirements. It also served as a learning resource, helping me understand unfamiliar concepts, explore their practical applications, refine, and debug code for their implementation.
+
+- **Dimensionality Reduction:** Exploring trustworthiness scores to evaluate local neighborhood preservation in PCA and t-SNE.
+- **Clustering Evaluation:** Exploring additional evaluation metrics, including the Davies-Bouldin Index, Calinski-Harabasz Index, Adjusted Rand Index (ARI), and Normalized Mutual Information (NMI).
+- **Clustering Comparison:** Implementing common-subset evaluation and comparing specialized infrastructure identified by different clustering algorithms.
+- **Model Validation:** Exploring group-based data splitting, GroupKFold, and StratifiedGroupKFold to prevent data leakage.
+- **Model Development:** Implementing log-transformed target modeling and comparing full and reduced feature sets.
+- **Model Interpretation:** Exploring permutation importance and price-range-specific error analysis.
+- **Cost Optimization:** Developing workload-specific resource selection and cost comparison methods.
+- **Interactive Tool Development:** Using ChatGPT to develop, generate, and debug HTML and JavaScript code for the interactive EC2 recommendation tool.
+
+[@openai2026chatgpt]
