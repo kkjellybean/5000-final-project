@@ -9,7 +9,6 @@ toc: false
 
 ![Kyunghye Kang](assets/profile.jpg){width="90%" fig-alt="Profile photo of Kyunghye Kang"}
 
-[GitHub](https://github.com/kkjellybean)
 
 :::
 
