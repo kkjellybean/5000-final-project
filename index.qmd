@@ -23,7 +23,7 @@ This project approaches cloud infrastructure selection as a data science problem
 
 Through exploratory data analysis (EDA), unsupervised learning, supervised learning, and cost optimization, this project moves beyond descriptive analysis toward practical business decision-making. The findings are ultimately integrated into an interactive recommendation tool that helps users identify cost-effective cloud infrastructure based on their specific computational requirements.
 
-The ultimate goal is simple: choose the right cloud resources, not just more resources.
+**The ultimate goal is simple: choose the right cloud resources, not just more resources.**
 
 ## Motivation and Significance
 

@@ -1,21 +1,22 @@
 ---
-title: "LLM usage log"
+title: "LLM Usage Log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
-
-LLM tools were used in the following way for the tasks below
+Throughout this project, ChatGPT (OpenAI) was used as a supporting tool for brainstorming, writing, and coding.
 
 ## Brainstorming
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+- Exploring project ideas related to cloud computing and cost optimization.
+- Refining research questions and identifying relevant AWS data sources.
+- Developing the project plan and analytical workflow.
 
-## Writing: 
+## Writing
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
-* Text summarization for literature review 
+- Proofreading and grammar correction.
+- Refining technical explanations and interpreting analytical results.
+- Improving the structure and clarity of the final report and website content.
 
-## Code: 
+## Code
 
-* Code commenting and explanatory documentation 
+- Debugging Python code and troubleshooting Quarto rendering issues.
+- Refining data preprocessing, machine learning pipelines, and visualizations.
