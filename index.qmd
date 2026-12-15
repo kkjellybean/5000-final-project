@@ -99,29 +99,23 @@ Together, these questions establish an analytical framework that moves from unde
 
 ## Data Overview
 
-The data for this project was obtained from the AWS Price List API [@aws2026pricingapi]. The dataset contains hardware specifications and hourly On-Demand prices for Amazon EC2 instances across four U.S. AWS regions.
+The data for this project was obtained from the AWS Price List API [@aws2026pricingapi] on December 11, 2026. The dataset contains hardware specifications and hourly On-Demand prices for Amazon EC2 instances across four U.S. AWS regions: Northern Virginia, Ohio, Northern California, and Oregon.
 
-After data preprocessing, the final dataset consists of 1,304 unique instance types, 4,397 instance-region configurations, and 40 variables. Key variables include vCPU, memory, network bandwidth, storage, accelerator specifications, and hourly prices.
+After data preprocessing, the final dataset consists of **1,304 unique instance types, 4,397 instance-region configurations, and 40 variables**. Key variables include vCPU, memory, network bandwidth, storage, accelerator specifications, and hourly prices.
 
-To maintain consistency throughout the analysis, this project focuses on Linux-based On-Demand instances.
+To maintain consistency throughout the analysis, this project focuses exclusively on Linux-based On-Demand instances.
 
 For more details, see the [Data Collection](technical-details/data-collection/main.ipynb) and [Data Cleaning](technical-details/data-cleaning/main.ipynb) sections.
 
 ## Project Workflow
 
 1. **Data Collection:** Collected EC2 instance prices and hardware specifications using the AWS Price List API.
-
-2. **Data Cleaning:** Handled missing values, processed data types, and transformed variables to create a dataset suitable for analysis.
-
-3. **Exploratory Data Analysis (EDA):** Analyzed the relationship between hardware features and pricing, regional price differences, and cost efficiency.
-
-4. **Unsupervised Learning:** Used dimensionality reduction and clustering techniques to identify hidden patterns and infrastructure characteristics.
-
-5. **Supervised Learning:** Predicted EC2 prices using machine learning models and classified high-cost instances and AWS instance categories.
-
-6. **Cost Optimization:** Identified cost-effective infrastructure candidates that meet various computing requirements.
-
-7. **Interactive Recommendation Tool:** Implemented an interactive tool that allows users to compare EC2 instances and identify the lowest-cost candidates that meet their computing requirements.
+2. **Data Cleaning:** Handled missing values, standardized data types, and engineered features to prepare the dataset for analysis.
+3. **Exploratory Data Analysis (EDA):** Examined hardware characteristics, pricing patterns, regional price differences, and cost efficiency.
+4. **Unsupervised Learning:** Applied dimensionality reduction and clustering techniques to identify underlying infrastructure profiles.
+5. **Supervised Learning:** Predicted prices for unseen EC2 instance types, identified high-cost instances, and classified AWS instance categories using machine learning models.
+6. **Cost Optimization:** Identified cost-effective infrastructure configurations based on workload-specific computational requirements.
+7. **Interactive Recommendation Tool:** Developed an interactive tool that enables users to compare EC2 instances and identify the lowest-cost configurations that satisfy their resource requirements.
 
 ## Explore the Project
 
