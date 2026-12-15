@@ -8,7 +8,7 @@ project:
     - "!**/instructions.qmd"
 
 website:
-  title: "Cloud Computing Cost Optimization"
+  title: "DSAN-5000: Final Project"
   favicon: "assets/gu-logo.png"
 
   navbar:
