@@ -2,7 +2,7 @@
 title: "LLM Usage Log"
 ---
 
-Throughout this project, ChatGPT (OpenAI) was used as a supporting tool for brainstorming, writing, and coding.
+Throughout this project, ChatGPT (OpenAI) was used as a supporting tool for brainstorming, writing, and coding [@openai2026chatgpt].
 
 ## Brainstorming
 
